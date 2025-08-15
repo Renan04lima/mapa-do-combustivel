@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mapa-do-combustivel": {
+      "type": "http",
+      "url": "https://localhost-9a2a2b09.deco.host/mcp"
+    }
+  }
+}
