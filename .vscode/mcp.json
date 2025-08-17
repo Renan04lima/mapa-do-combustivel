@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "teste-2": {
+      "type": "http",
+      "url": "https://localhost-75f8dd3a.deco.host/mcp"
+    }
+  }
+}
