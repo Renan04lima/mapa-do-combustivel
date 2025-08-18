@@ -1,172 +1,161 @@
 import { createRoute, Link, type RootRoute } from "@tanstack/react-router";
 import {
-  CheckCircle,
-  Circle,
-  Loader,
   LogIn,
-  Sparkles,
-  Trash2,
   User,
+  Fuel,
+  Database,
+  TrendingUp,
+  MapPin,
+  Building2,
+  BarChart3,
 } from "lucide-react";
-import {
-  useDeleteTodo,
-  useGenerateTodoWithAI,
-  useListTodos,
-  useOptionalUser,
-  useToggleTodo,
-} from "@/lib/hooks";
-import LoggedProvider from "@/components/logged-provider";
+import { useOptionalUser } from "@/lib/hooks";
 import { Button } from "@/components/ui/button";
 
-function PublicTodoList() {
-  const { data: todos } = useListTodos();
-  const toggleTodo = useToggleTodo();
-  const deleteTodo = useDeleteTodo();
-
-  const handleToggle = (todoId: number) => {
-    toggleTodo.mutate(todoId);
-  };
-
-  const handleDelete = (e: React.MouseEvent, todoId: number) => {
-    e.stopPropagation(); // Prevent triggering the toggle
-    deleteTodo.mutate(todoId);
-  };
-
+function FuelSystemFeatures() {
   return (
-    <div className="space-y-4">
-      <h2 className="text-lg font-medium text-white">TODOs (Public)</h2>
-
-      {todos?.todos && todos.todos.length > 0
-        ? (
-          <div className="space-y-2">
-            {todos.todos.slice(0, 3).map((todo) => (
-              <div
-                key={todo.id}
-                className="group relative bg-slate-800 border border-slate-700 rounded-lg p-3 flex items-center gap-3 hover:bg-slate-700 transition-colors"
-              >
-                <button
-                  onClick={() => handleToggle(todo.id)}
-                  disabled={toggleTodo.isPending || deleteTodo.isPending}
-                  className="flex-1 flex items-center gap-3 disabled:cursor-not-allowed text-left"
-                >
-                  <div className="flex-shrink-0">
-                    {toggleTodo.isPending && toggleTodo.variables === todo.id
-                      ? (
-                        <Loader className="w-4 h-4 text-slate-400 animate-spin" />
-                      )
-                      : todo.completed
-                      ? <CheckCircle className="w-4 h-4 text-slate-400" />
-                      : <Circle className="w-4 h-4 text-slate-500" />}
-                  </div>
-                  <span
-                    className={`flex-1 text-sm ${
-                      todo.completed
-                        ? "text-slate-400 line-through"
-                        : "text-slate-200"
-                    }`}
-                  >
-                    {todo.title}
-                  </span>
-                </button>
-
-                {/* Delete button - only visible on hover */}
-                <button
-                  onClick={(e) => handleDelete(e, todo.id)}
-                  disabled={deleteTodo.isPending || toggleTodo.isPending}
-                  className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 p-1 hover:bg-slate-600 rounded disabled:cursor-not-allowed flex-shrink-0"
-                  title="Delete todo"
-                >
-                  {deleteTodo.isPending && deleteTodo.variables === todo.id
-                    ? <Loader className="w-3 h-3 text-slate-400 animate-spin" />
-                    : (
-                      <Trash2 className="w-3 h-3 text-slate-400 hover:text-red-400 transition-colors" />
-                    )}
-                </button>
-              </div>
-            ))}
-            {todos.todos.length > 3 && (
-              <p className="text-xs text-slate-500 text-center">
-                +{todos.todos.length - 3} more
-              </p>
-            )}
-          </div>
-        )
-        : (
-          <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 text-center">
-            <p className="text-sm text-slate-400">No todos yet</p>
-          </div>
-        )}
-    </div>
-  );
-}
-
-function LoggedInContent() {
-  const generateTodo = useGenerateTodoWithAI();
-
-  const handleGenerateTodo = () => {
-    generateTodo.mutate();
-  };
-
-  return (
-    <div className="space-y-4">
-      <h2 className="text-sm font-medium text-slate-400">
-        This content only shows up for authenticated users
+    <div className="space-y-6">
+      <h2 className="text-2xl font-semibold text-white mb-6">
+        Sistema de Mapa de Combustível
       </h2>
-      <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 text-center">
-        <h3 className="text-sm font-medium text-white mb-2">
-          Authenticated Content
-        </h3>
-        <p className="text-xs text-slate-400 mb-4">
-          This content is only visible when logged in.
-        </p>
 
-        {/* Generate TODO Button - Eye-catching */}
-        <div className="mb-4">
-          <Button
-            onClick={handleGenerateTodo}
-            disabled={generateTodo.isPending}
-            size="sm"
-            className="bg-blue-600 text-white hover:bg-blue-500 border-blue-500 shadow-lg hover:shadow-xl transition-all duration-200 font-medium"
-          >
-            {generateTodo.isPending
-              ? (
-                <>
-                  <Loader className="w-3 h-3 animate-spin mr-2" />
-                  Generating...
-                </>
-              )
-              : (
-                <>
-                  <Sparkles className="w-3 h-3 mr-2" />
-                  Generate TODO
-                </>
-              )}
-          </Button>
+      <div className="grid gap-4">
+        <div className="bg-slate-800 border border-slate-700 rounded-lg p-4">
+          <div className="flex items-center gap-3 mb-2">
+            <Database className="h-5 w-5 text-blue-400" />
+            <h3 className="text-lg font-medium text-white">Dados da ANP</h3>
+          </div>
+          <p className="text-sm text-slate-300">
+            Integração direta com a API oficial da Agência Nacional do Petróleo
+          </p>
         </div>
+
+        <div className="bg-slate-800 border border-slate-700 rounded-lg p-4">
+          <div className="flex items-center gap-3 mb-2">
+            <MapPin className="h-5 w-5 text-green-400" />
+            <h3 className="text-lg font-medium text-white">Busca de Postos</h3>
+          </div>
+          <p className="text-sm text-slate-300">
+            Encontre postos de combustível por estado com dados reais
+          </p>
+        </div>
+
+        <div className="bg-slate-800 border border-slate-700 rounded-lg p-4">
+          <div className="flex items-center gap-3 mb-2">
+            <BarChart3 className="h-5 w-5 text-purple-400" />
+            <h3 className="text-lg font-medium text-white">
+              Análise de Preços
+            </h3>
+          </div>
+          <p className="text-sm text-slate-300">
+            Consulte preços semanais e analise tendências de mercado
+          </p>
+        </div>
+
+        <div className="bg-slate-800 border border-slate-700 rounded-lg p-4">
+          <div className="flex items-center gap-3 mb-2">
+            <TrendingUp className="h-5 w-5 text-orange-400" />
+            <h3 className="text-lg font-medium text-white">
+              6 Tools Funcionais
+            </h3>
+          </div>
+          <p className="text-sm text-slate-300">
+            FETCH_GAS_STATIONS • GET_WEEKLY_FUEL_PRICES • IMPORT_WEEKLY_PRICES •
+            GET_FUEL_TRENDS
+          </p>
+        </div>
+      </div>
+
+      <div className="text-center pt-6">
+        <Button
+          asChild
+          size="lg"
+          className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-8 py-3 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
+        >
+          <Link to="/fuel" className="inline-flex items-center gap-3">
+            <Building2 className="h-5 w-5" />
+            Acessar Sistema de Combustível
+          </Link>
+        </Button>
       </div>
     </div>
   );
 }
 
-function PublicFallback() {
+function UserSection() {
+  const user = useOptionalUser();
+
+  if (user.data) {
+    return (
+      <div className="space-y-4">
+        <h2 className="text-lg font-medium text-white">
+          Bem-vindo, {user.data.name || "Usuário"}!
+        </h2>
+        <div className="bg-slate-800 border border-slate-700 rounded-lg p-6 text-center space-y-4">
+          <div className="w-16 h-16 bg-slate-700 rounded-full flex items-center justify-center mx-auto">
+            <User className="h-8 w-8 text-slate-400" />
+          </div>
+          <div>
+            <p className="text-white font-medium">
+              {user.data.name || "Usuário Logado"}
+            </p>
+            <p className="text-sm text-slate-400">
+              {user.data.email || "usuário@exemplo.com"}
+            </p>
+          </div>
+          <div className="flex gap-3 justify-center">
+            <Button
+              asChild
+              size="sm"
+              variant="outline"
+              className="border-slate-600 text-slate-300 hover:bg-slate-700 hover:text-white"
+            >
+              <Link to="/profile" className="inline-flex items-center gap-2">
+                <User className="w-4 h-4" />
+                Ver Perfil
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="sm"
+              variant="outline"
+              className="border-slate-600 text-slate-300 hover:bg-slate-700 hover:text-white"
+            >
+              <a
+                href="/oauth/logout"
+                className="inline-flex items-center gap-2"
+              >
+                <LogIn className="w-4 h-4 rotate-180" />
+                Logout
+              </a>
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-4">
-      <h2 className="text-sm font-medium text-slate-400">
-        The content below is only visible for authenticated users
-      </h2>
-      <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 text-center">
-        <h3 className="text-sm font-medium text-white mb-2">Login Required</h3>
-        <p className="text-xs text-slate-400 mb-3">
-          Sign in to access authenticated features.
-        </p>
+      <h2 className="text-lg font-medium text-white">Acesso do Usuário</h2>
+      <div className="bg-slate-800 border border-slate-700 rounded-lg p-6 text-center space-y-4">
+        <div className="w-16 h-16 bg-slate-700 rounded-full flex items-center justify-center mx-auto">
+          <User className="h-8 w-8 text-slate-400" />
+        </div>
+        <div>
+          <h3 className="text-white font-medium mb-2">Fazer Login</h3>
+          <p className="text-sm text-slate-400 mb-4">
+            Entre para acessar recursos personalizados e salvar suas consultas
+          </p>
+        </div>
         <Button
           asChild
           size="sm"
           className="bg-slate-700 text-slate-200 hover:bg-slate-600 hover:text-white border-slate-600"
         >
           <a href="/oauth/start" className="inline-flex items-center gap-2">
-            <LogIn className="w-3 h-3" />
-            Login
+            <LogIn className="w-4 h-4" />
+            Entrar
           </a>
         </Button>
       </div>
@@ -178,27 +167,36 @@ function HomePage() {
   const user = useOptionalUser();
 
   return (
-    <div className="bg-slate-900 min-h-screen flex items-center justify-center p-6">
-      <div className="max-w-4xl mx-auto w-full">
+    <div className="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen">
+      <div className="container mx-auto px-6 py-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-12">
           <div className="flex items-center gap-3">
-            <img
-              src="/logo.png"
-              alt="Deco"
-              className="w-8 h-8 object-contain"
-            />
+            <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-blue-500 rounded-lg flex items-center justify-center">
+              <Fuel className="h-6 w-6 text-white" />
+            </div>
             <div>
-              <h1 className="text-xl font-semibold text-white">
-                Deco MCP Template
+              <h1 className="text-2xl font-bold text-white">
+                Mapa de Combustível
               </h1>
               <p className="text-sm text-slate-400">
-                React + Tailwind + Authentication
+                Sistema integrado com dados da ANP
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
+            <Button
+              asChild
+              size="sm"
+              className="bg-purple-600 text-white hover:bg-purple-700"
+            >
+              <Link to="/fuel" className="inline-flex items-center gap-2">
+                <Fuel className="w-4 h-4" />
+                Sistema
+              </Link>
+            </Button>
+
             {user.data && (
               <Button
                 asChild
@@ -207,8 +205,8 @@ function HomePage() {
                 className="bg-transparent border-slate-600 text-slate-300 hover:bg-slate-700 hover:text-white"
               >
                 <Link to="/profile" className="inline-flex items-center gap-2">
-                  <User className="w-3 h-3" />
-                  Profile
+                  <User className="w-4 h-4" />
+                  Perfil
                 </Link>
               </Button>
             )}
@@ -223,7 +221,7 @@ function HomePage() {
                   href="/oauth/start"
                   className="inline-flex items-center gap-2"
                 >
-                  <LogIn className="w-3 h-3" />
+                  <LogIn className="w-4 h-4" />
                   Login
                 </a>
               </Button>
@@ -231,31 +229,35 @@ function HomePage() {
           </div>
         </div>
 
-        {/* Main Content Grid */}
-        <div className="grid md:grid-cols-2 gap-8 min-h-[400px]">
-          {/* Left Column - Public Content */}
-          <div>
-            <PublicTodoList />
+        {/* Main Content */}
+        <div className="grid lg:grid-cols-3 gap-8">
+          {/* Left Column - Sistema Features (2/3) */}
+          <div className="lg:col-span-2">
+            <FuelSystemFeatures />
           </div>
 
-          {/* Right Column - Auth Content */}
+          {/* Right Column - User Section (1/3) */}
           <div>
-            {user.data
-              ? (
-                <LoggedProvider>
-                  <LoggedInContent />
-                </LoggedProvider>
-              )
-              : <PublicFallback />}
+            <UserSection />
           </div>
         </div>
 
         {/* Footer */}
-        <div className="mt-12 pt-6 border-t border-slate-700">
-          <p className="text-xs text-slate-500 text-center">
-            Template includes: Tools, Workflows, Authentication, Database
-            (SQLite + Drizzle)
-          </p>
+        <div className="mt-12 pt-8 border-t border-slate-700 text-center">
+          <div className="space-y-2">
+            <p className="text-sm text-slate-400">
+              Sistema de Mapa de Combustível com integração da ANP
+            </p>
+            <div className="flex items-center justify-center gap-4 text-xs text-slate-500">
+              <span>✓ 6 Tools Funcionais</span>
+              <span>•</span>
+              <span>✓ Workflows Configuráveis</span>
+              <span>•</span>
+              <span>✓ Dados Reais da ANP</span>
+              <span>•</span>
+              <span>✓ Interface Moderna</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>

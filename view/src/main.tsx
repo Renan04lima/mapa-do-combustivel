@@ -8,6 +8,7 @@ import {
 } from "@tanstack/react-router";
 import HomePage from "./routes/home.tsx";
 import ProfilePage from "./routes/profile.tsx";
+import FuelRoute from "./routes/fuel.tsx";
 import { Toaster } from "sonner";
 
 import "./styles.css";
@@ -20,6 +21,7 @@ const rootRoute = createRootRoute({
 const routeTree = rootRoute.addChildren([
   HomePage(rootRoute),
   ProfilePage(rootRoute),
+  FuelRoute(rootRoute),
 ]);
 
 const queryClient = new QueryClient();
@@ -50,6 +52,6 @@ if (rootElement && !rootElement.innerHTML) {
         <RouterProvider router={router} />
         <Toaster />
       </QueryClientProvider>
-    </StrictMode>,
+    </StrictMode>
   );
 }
